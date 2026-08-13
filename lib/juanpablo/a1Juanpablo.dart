@@ -1,52 +1,31 @@
 import 'dart:io';
 
-//Clase persona
-class Person {
-  String name;
-  int age;
+/// Representa un automóvil que se desplaza con Movimiento Rectilíneo
+/// Uniforme (MRU), es decir, a velocidad constante.
+class Automovil {
+  double velocidad; // metros por segundo (m/s)
+  double tiempo; // segundos (Sg)
 
-  //El constructor de la clase
-  Person({required this.name, required this.age});
+  Automovil({required this.velocidad, required this.tiempo});
 
-  // Método para evaluar si es mayor de edad
-  bool isAnAdult() {
-    return age >= 18;
-  }
-
-  // Método para mostrar los resultados
-  void isAdult() {
-  
-    if (isAnAdult()) {
-      print("$name es mayor de edad");
-    } else {
-      print("$name es menor de edad");
-    }
+  /// Calcula la distancia recorrida aplicando la fórmula D = V * T
+  double calcularDistanciaRecorrida() {
+    return velocidad * tiempo;
   }
 }
 
 void main() {
-  //Entradas
-  stdout.write("Ingrese su nombre: ");
-  String? namein = stdin.readLineSync() ?? "Desconocido";
+  print('--- Cálculo de Distancia Recorrida (MRU) ---');
 
-  if (namein.trim().isEmpty) {
-    print("Nombre no válido.");
-    return;
-  }
+  stdout.write('Ingrese la velocidad del automóvil (m/s): ');
+  final double velocidad = double.parse(stdin.readLineSync()!);
 
-  stdout.write("Ingrese su edad: ");
-  String? agein = stdin.readLineSync() ?? "0";
+  stdout.write('Ingrese el tiempo recorrido (segundos): ');
+  final double tiempo = double.parse(stdin.readLineSync()!);
 
-  if (agein.trim().isEmpty) {
-    print("Edad no válida.");
-    return;
-  }
+  final Automovil automovil = Automovil(velocidad: velocidad, tiempo: tiempo);
+  final double distanciaRecorrida = automovil.calcularDistanciaRecorrida();
 
-  int ageInt = int.tryParse(agein) ?? 0;
-
-  Person person = Person(name: namein, age: ageInt);
-
-  // Ejecutamos los comportamientos del objeto
-  person.isAdult();
-
+  print('\nResultado:');
+  print('La distancia recorrida es: ${distanciaRecorrida.toStringAsFixed(2)} metros');
 }
